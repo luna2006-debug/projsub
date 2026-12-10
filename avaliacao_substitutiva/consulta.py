@@ -1,6 +1,5 @@
 import psycopg2
 
-# Estabelece conexao com o PostgreSQL
 conn = psycopg2.connect(
     host="db",
     database="escola",
@@ -9,7 +8,6 @@ conn = psycopg2.connect(
 )
 cur = conn.cursor()
 
-# Consulta todos os alunos cadastrados
 cur.execute("SELECT id, nome, ra, telefone, endereco FROM alunos")
 regs = cur.fetchall()
 
@@ -17,7 +15,6 @@ print("Todos os alunos cadastrados:")
 for r in regs:
     print(r)
 
-# Consulta um aluno especifico pelo RA
 ra_busc = "1003"
 cur.execute(
     "SELECT id, nome, ra, telefone, endereco FROM alunos WHERE ra = %s",
