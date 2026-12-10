@@ -1,6 +1,5 @@
 import psycopg2
 
-# Estabelece conexao com o PostgreSQL
 conn = psycopg2.connect(
     host="db",
     database="escola",
@@ -9,7 +8,6 @@ conn = psycopg2.connect(
 )
 cur = conn.cursor()
 
-# Cria a tabela alunos
 cur.execute("""
     CREATE TABLE IF NOT EXISTS alunos (
         id SERIAL PRIMARY KEY,
@@ -20,7 +18,6 @@ cur.execute("""
     )
 """)
 
-# Insere cinco registros na tabela
 als = [
     ("Ana Souza", "1001", "43999990001", "Rua A, 100"),
     ("Bruno Lima", "1002", "43999990002", "Rua B, 200"),
